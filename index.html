@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do you love me? 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #90caf9;
+    --pink-light: #e3f2fd;
+    --pink-deep: #1565c0;
+    --rose: #2196f3;
+    --cream: #f0f8ff;
+    --green: #42a5f5;
+    --red: #ef5350;
+    --text-dark: #0d47a1;
+    --text-soft: #64b5f6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== FLOATING HEARTS BG ===== */
+  .hearts-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .heart-particle {
+    position: absolute; bottom: -50px;
+    font-size: 1.2rem; opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+  }
+
+  /* ===== PAGE SYSTEM ===== */
+  .page { display: none; min-height: 100vh; position: relative; z-index: 1; }
+  .page.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  /* ===== PAGE 1: DO YOU LOVE ME ===== */
+  #page-ask {
+    background: linear-gradient(160deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+    text-align: center; padding: 2rem;
+  }
+  .bear-svg { width: 140px; margin-bottom: 1rem; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+  #page-ask h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  #page-ask h1 span { color: var(--rose); }
+  .subtitle-ask {
+    font-size: 0.9rem; color: var(--text-soft);
+    margin-bottom: 2.5rem; letter-spacing: 0.05em;
+  }
+  .btn-row { display: flex; gap: 1.2rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+
+  .btn-yes {
+    background: var(--green);
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    padding: 1rem 3rem;
+    border: none; border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(109,191,158,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .btn-yes:hover { transform: scale(1.08); box-shadow: 0 10px 28px rgba(109,191,158,0.5); }
+  .btn-yes:active { transform: scale(0.96); }
+
+  .btn-no {
+    background: var(--red);
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.7rem 1.8rem;
+    border: none; border-radius: 14px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 14px rgba(224,92,110,0.35);
+    transition: transform 0.1s;
+    user-select: none;
+  }
+
+  /* ===== LAST CHANCE ===== */
+  #page-last {
+    background: linear-gradient(160deg, #e3f2fd 0%, #bbdefb 100%);
+    text-align: center; padding: 2rem;
+  }
+  #page-last p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem; color: var(--text-soft);
+    margin-bottom: 1.5rem;
+  }
+  #page-last .btn-yes { font-size: 1.8rem; padding: 1.2rem 4rem; }
+
+  /* ===== PAGE 2: I KNEW YOU'D SAY YES ===== */
+  #page-yes {
+    background: linear-gradient(160deg, #e3f2fd 0%, #e8f4fd 100%);
+    padding: 2rem 1rem 3rem;
+    text-align: center;
+    align-items: center;
+  }
+  #page-yes h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    color: var(--rose);
+    margin-bottom: 1.8rem;
+  }
+  .gifts-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; max-width: 500px; width: 100%; margin-bottom: 1.5rem;
+  }
+  .gift-card {
+    background: white;
+    border: 2px solid var(--pink);
+    border-radius: 18px;
+    padding: 1.2rem 0.5rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .gift-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(244,167,185,0.4); border-color: var(--rose); }
+  .gift-card .gift-icon { font-size: 2.2rem; }
+  .gift-card .gift-label {
+    font-size: 0.7rem; font-weight: 600;
+    color: var(--text-soft); letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ===== GIFT PAGES ===== */
+  .gift-page {
+    background: var(--cream); padding: 2rem 1.2rem;
+    min-height: 100vh; flex-direction: column;
+    align-items: center; width: 100%;
+  }
+  .gift-page h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem; color: var(--text-dark);
+    margin-bottom: 1.5rem; text-align: center;
+  }
+
+  /* REGALO 1 - Letter */
+  .letter-wrapper {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    max-width: 520px; width: 100%;
+    box-shadow: 0 4px 24px rgba(244,167,185,0.2);
+    position: relative;
+    border: 1.5px solid var(--pink-light);
+  }
+  .letter-wrapper::before, .letter-wrapper::after {
+    content: '💋'; font-size: 2rem;
+    position: absolute; top: 0.8rem;
+  }
+  .letter-wrapper::before { left: 0.8rem; }
+  .letter-wrapper::after  { right: 0.8rem; }
+  .letter-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem; color: var(--rose);
+    text-align: center; margin-bottom: 1rem;
+  }
+  .letter-body {
+    font-size: 0.88rem; color: var(--text-dark);
+    line-height: 1.8; text-align: justify;
+  }
+  .letter-sign {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem; color: var(--rose);
+    text-align: right; margin-top: 1.2rem;
+  }
+
+  /* REGALO 2 - Photos */
+  .photos-header {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem; color: var(--text-soft);
+    margin-bottom: 1rem;
+  }
+  .photos-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem; max-width: 480px; width: 100%;
+  }
+  .photo-frame {
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #d8f0e8 0%, #c8e8d8 100%);
+    border-radius: 8px;
+    border: 3px solid white;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    overflow: hidden; position: relative;
+  }
+  .photo-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .photo-frame.empty { background: linear-gradient(135deg, #e8f4fd 0%, #d0e8f8 100%); }
+  .us-tag {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem; color: var(--text-soft);
+    margin-top: 0.8rem; text-align: right;
+    width: 100%; max-width: 480px;
+  }
+
+  /* REGALO 3 - Music */
+  .music-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    max-width: 420px; width: 100%;
+    box-shadow: 0 6px 28px rgba(244,167,185,0.3);
+  }
+  .music-header {
+    background: #e3f2fd;
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .vinyl { width: 60px; height: 60px; border-radius: 50%;
+    background: radial-gradient(circle, #333 30%, #111 30%, #222 60%, #111 60%);
+    animation: spin 4s linear infinite; flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .music-info { flex: 1; }
+  .music-title { font-weight: 600; color: var(--text-dark); font-size: 0.95rem; }
+  .music-artist { font-size: 0.8rem; color: var(--text-soft); margin-top: 0.2rem; }
+  .music-note {
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.95rem; color: var(--rose);
+    padding: 0 1.5rem 0.8rem; text-align: right;
+  }
+  .yt-embed { width: 100%; aspect-ratio: 16/9; border: none; }
+  .music-controls {
+    background: #64b5f6;
+    padding: 0.8rem 1.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+  }
+  .ctrl-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 1.4rem; color: white;
+    transition: transform 0.15s;
+  }
+  .ctrl-btn:hover { transform: scale(1.2); }
+  .ctrl-btn.play-btn {
+    background: white; width: 44px; height: 44px;
+    border-radius: 50%; font-size: 1rem;
+    color: var(--rose); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+
+  /* ===== GO BACK BTN ===== */
+  .btn-back {
+    background: #64b5f6;
+    color: white;
+    font-family: 'Quicksand', sans-serif; font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.7rem 2rem;
+    border: none; border-radius: 30px;
+    cursor: pointer; margin-top: 1.5rem;
+    box-shadow: 0 4px 14px rgba(244,167,185,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-back:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(244,167,185,0.5); }
+
+  /* ===== CONFETTI ===== */
+  .confetti-piece {
+    position: fixed; top: -10px;
+    width: 8px; height: 12px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+    pointer-events: none; z-index: 999;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== BEAR DOODLE ===== */
+  .bear-small { width: 80px; margin-bottom: 0.5rem; }
+
+  /* ===== DAYS COUNTER ===== */
+  .counter-wrap {
+    background: linear-gradient(160deg, #0d47a1 0%, #1565c0 50%, #1976d2 100%);
+    border-radius: 28px;
+    padding: 2.5rem 1.5rem 2rem;
+    max-width: 400px; width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(13,71,161,0.4);
+    position: relative; overflow: hidden;
+  }
+  .counter-wrap::before {
+    content: '';
+    position: absolute; top: -40px; left: -40px;
+    width: 150px; height: 150px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .counter-wrap::after {
+    content: '';
+    position: absolute; bottom: -50px; right: -30px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .counter-top-label {
+    font-size: 1rem; color: rgba(255,255,255,0.7);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.3rem; font-weight: 600;
+  }
+  .counter-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem; color: white;
+    margin-bottom: 1.8rem; font-weight: 700;
+  }
+  .counter-grid {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.3rem; margin-bottom: 1.5rem; flex-wrap: nowrap;
+  }
+  .counter-box {
+    display: flex; flex-direction: column; align-items: center;
+    background: rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 0.8rem 0.7rem;
+    min-width: 68px; backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .counter-val {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: white; line-height: 1;
+  }
+  .counter-box small {
+    font-size: 0.6rem; color: rgba(255,255,255,0.65);
+    letter-spacing: 0.1em; margin-top: 0.3rem; font-weight: 600;
+  }
+  .counter-sep {
+    font-size: 2rem; color: rgba(255,255,255,0.5);
+    font-weight: 700; margin-bottom: 1.2rem; align-self: center;
+  }
+  .counter-since {
+    font-size: 0.82rem; color: rgba(255,255,255,0.65);
+    margin-bottom: 0.5rem;
+  }
+  .counter-phrase {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.15rem; color: rgba(255,255,255,0.9);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- ===== PAGE 1: QUESTION ===== -->
+<div class="page active" id="page-ask">
+  <svg class="bear-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Bear body -->
+    <ellipse cx="100" cy="130" rx="55" ry="50" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <!-- Head -->
+    <ellipse cx="100" cy="85" rx="45" ry="42" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <!-- Ears -->
+    <circle cx="65" cy="50" r="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <circle cx="135" cy="50" r="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <circle cx="65" cy="50" r="9" fill="#c8e6fa"/>
+    <circle cx="135" cy="50" r="9" fill="#c8e6fa"/>
+    <!-- Face -->
+    <ellipse cx="100" cy="95" rx="22" ry="16" fill="#c8e6fa"/>
+    <!-- Eyes -->
+    <circle cx="85" cy="80" r="5" fill="#5a3a2a"/>
+    <circle cx="115" cy="80" r="5" fill="#5a3a2a"/>
+    <circle cx="87" cy="78" r="2" fill="white"/>
+    <circle cx="117" cy="78" r="2" fill="white"/>
+    <!-- Nose -->
+    <ellipse cx="100" cy="92" rx="5" ry="3.5" fill="#d4856a"/>
+    <!-- Smile -->
+    <path d="M90 100 Q100 108 110 100" stroke="#d4856a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Cheeks -->
+    <ellipse cx="78" cy="93" rx="9" ry="6" fill="#90caf9" opacity="0.5"/>
+    <ellipse cx="122" cy="93" rx="9" ry="6" fill="#90caf9" opacity="0.5"/>
+    <!-- Paws -->
+    <ellipse cx="55" cy="160" rx="22" ry="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2"/>
+    <ellipse cx="145" cy="160" rx="22" ry="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2"/>
+    <!-- Heart on tummy -->
+    <path d="M100 135 C100 135 88 125 88 118 C88 113 93 110 100 117 C107 110 112 113 112 118 C112 125 100 135 100 135Z" fill="#90caf9"/>
+  </svg>
+  <h1>¿Me amas? <span>❤️</span></h1>
+  <p class="subtitle-ask">piensa bien antes de responder...</p>
+  <div class="btn-row">
+    <button class="btn-yes" onclick="goToYes()">SÍ 💚</button>
+    <button class="btn-no" id="btnNo" onclick="runNoClick(this)">NO 💔</button>
+  </div>
+</div>
+
+<!-- ===== PAGE: LAST CHANCE ===== -->
+<div class="page" id="page-last">
+  <svg class="bear-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="130" rx="55" ry="50" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <ellipse cx="100" cy="85" rx="45" ry="42" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <circle cx="65" cy="50" r="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <circle cx="135" cy="50" r="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <circle cx="65" cy="50" r="9" fill="#c8e6fa"/>
+    <circle cx="135" cy="50" r="9" fill="#c8e6fa"/>
+    <ellipse cx="100" cy="95" rx="22" ry="16" fill="#c8e6fa"/>
+    <!-- Sad eyes -->
+    <path d="M82 77 Q85 73 88 77" stroke="#5a3a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M112 77 Q115 73 118 77" stroke="#5a3a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="100" cy="92" rx="5" ry="3.5" fill="#d4856a"/>
+    <!-- Sad mouth -->
+    <path d="M90 104 Q100 98 110 104" stroke="#d4856a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="78" cy="93" rx="9" ry="6" fill="#90caf9" opacity="0.5"/>
+    <ellipse cx="122" cy="93" rx="9" ry="6" fill="#90caf9" opacity="0.5"/>
+    <!-- Tear -->
+    <ellipse cx="82" cy="88" rx="3" ry="4" fill="#aaddff" opacity="0.8"/>
+    <ellipse cx="55" cy="160" rx="22" ry="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2"/>
+    <ellipse cx="145" cy="160" rx="22" ry="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2"/>
+    <path d="M100 135 C100 135 88 125 88 118 C88 113 93 110 100 117 C107 110 112 113 112 118 C112 125 100 135 100 135Z" fill="#90caf9"/>
+  </svg>
+  <p>okay última oportunidad... 🥺</p>
+  <button class="btn-yes" onclick="goToYes()">¡SÍ!! 💕</button>
+</div>
+
+<!-- ===== PAGE 2: GIFTS MENU ===== -->
+<div class="page" id="page-yes">
+  <svg class="bear-small" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="130" rx="55" ry="50" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <ellipse cx="100" cy="85" rx="45" ry="42" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <circle cx="65" cy="50" r="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <circle cx="135" cy="50" r="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2.5"/>
+    <circle cx="65" cy="50" r="9" fill="#c8e6fa"/>
+    <circle cx="135" cy="50" r="9" fill="#c8e6fa"/>
+    <ellipse cx="100" cy="95" rx="22" ry="16" fill="#c8e6fa"/>
+    <circle cx="85" cy="80" r="5" fill="#5a3a2a"/>
+    <circle cx="115" cy="80" r="5" fill="#5a3a2a"/>
+    <circle cx="87" cy="78" r="2" fill="white"/>
+    <circle cx="117" cy="78" r="2" fill="white"/>
+    <ellipse cx="100" cy="92" rx="5" ry="3.5" fill="#d4856a"/>
+    <path d="M90 100 Q100 108 110 100" stroke="#d4856a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="78" cy="93" rx="9" ry="6" fill="#90caf9" opacity="0.5"/>
+    <ellipse cx="122" cy="93" rx="9" ry="6" fill="#90caf9" opacity="0.5"/>
+    <ellipse cx="55" cy="160" rx="22" ry="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2"/>
+    <ellipse cx="145" cy="160" rx="22" ry="16" fill="#f5e6d3" stroke="#c8a882" stroke-width="2"/>
+    <path d="M100 135 C100 135 88 125 88 118 C88 113 93 110 100 117 C107 110 112 113 112 118 C112 125 100 135 100 135Z" fill="#90caf9"/>
+  </svg>
+  <h2>Sabía que dirías que sí 💕</h2>
+  <div class="gifts-grid">
+    <div class="gift-card" onclick="showGift('gift1')">
+      <div class="gift-icon">💌</div>
+      <div class="gift-label">REGALO 1</div>
+    </div>
+    <div class="gift-card" onclick="showGift('gift2')">
+      <div class="gift-icon">🎁</div>
+      <div class="gift-label">REGALO 2</div>
+    </div>
+    <div class="gift-card" onclick="showGift('gift3')">
+      <div class="gift-icon">🎁</div>
+      <div class="gift-label">REGALO 3</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGALO 1: LETTER ===== -->
+<div class="page gift-page" id="gift1">
+  <h3>💌 Una carta para ti</h3>
+  <div class="letter-wrapper">
+    <div class="letter-title">Mis momentos favoritos contigo 💙</div>
+    <p class="letter-body">
+      Hay momentos que guardo en mi corazón como si fueran fotos que no quiero olvidar jamás.
+      Como cuando nos reímos de algo tonto y no podemos parar, o cuando estamos en silencio
+      y aun así se siente perfecto. Esos momentos son mis favoritos, porque los viví contigo.
+      <br><br>
+      Me encanta cuando me mandas un mensaje sin razón, solo porque sí.
+      Cuando me miras de esa manera que hace que todo lo demás deje de existir.
+      Cuando estamos juntos y el tiempo pasa volando sin que nos demos cuenta.
+      <br><br>
+      Cada pequeño recuerdo contigo vale más que cualquier cosa.
+      Gracias por existir y por dejarme ser parte de tu mundo.
+      Espero que sigamos llenando días de esos momentos que no se olvidan.
+    </p>
+    <div class="letter-sign">Con todo mi corazón 💙</div>
+  </div>
+  <button class="btn-back" onclick="showGift('page-yes')">← Volver</button>
+</div>
+
+<!-- ===== REGALO 2: PHOTOS ===== -->
+<div class="page gift-page" id="gift2">
+  <h3>📸 Memorias capturadas</h3>
+  <p class="photos-header">nosotros. en fotos 🌿</p>
+  <div class="photos-grid">
+    <div class="photo-frame"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAMgAlgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDifh7qn7mWwc8ody+4Nd2XOK8T0LUTpuqwz87c7W+hr2GGdZ4FdTkEZ
